@@ -1,27 +1,24 @@
-import Image from "next/image";
+"use client";
+
 import GitHubIcon from "@/components/icons/GitHubIcon";
+import ProjectScreenshotGallery from "@/components/ProjectScreenshotGallery";
 import type { Project } from "@/data/portfolio";
-import { getProjectPreview } from "@/data/portfolio";
 
 type ProjectShowcaseCardProps = {
   project: Project;
 };
 
-export default function ProjectShowcaseCard({ project }: ProjectShowcaseCardProps) {
-  const preview = getProjectPreview(project);
-
+export default function ProjectShowcaseCard({
+  project,
+}: ProjectShowcaseCardProps) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40 transition-all duration-300 hover:border-zinc-700 hover:bg-zinc-900/60 hover:shadow-[0_8px_40px_-12px_rgba(120,119,198,0.25)]">
-      {preview && (
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-zinc-800 bg-zinc-950">
-          <Image
-            src={preview.src}
-            alt={preview.alt}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 896px"
-            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+      {project.screenshots && project.screenshots.length > 0 && (
+        <div className="border-b border-zinc-800 bg-zinc-950 p-4 sm:p-6">
+          <ProjectScreenshotGallery
+            screenshots={project.screenshots}
+            projectTitle={project.title}
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         </div>
       )}
 

@@ -1,6 +1,8 @@
 import FeaturedProjectSection from "@/components/FeaturedProjectSection";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
+import Skills from "@/components/Skills";
+import Contact from "@/components/Contact";
 import {
   detailedFeaturedProject,
   showcaseFeaturedProject,
@@ -20,6 +22,8 @@ export default function Home() {
         />
       )}
       <Projects />
+      <Skills />
+      <Contact />
     </main>
   );
 }
